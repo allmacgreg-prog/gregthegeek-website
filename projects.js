@@ -41,10 +41,15 @@
   function videos(p) {
     if (!p.videos || !p.videos.length) return "";
     return '<div class="videos"><h4>Videos</h4><ul>' + p.videos.map(function (v) {
-      return '<li><figure><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + '>' +
+      var cap = v.caption ? "<figcaption>" + esc(v.caption) + "</figcaption>" : "";
+      if (v.youtube) {
+        return '<li class="' + (v.portrait ? "portrait" : "wide") + '"><figure><iframe src="https://www.youtube-nocookie.com/embed/' + esc(v.youtube) + '"' +
+          ' title="' + esc(v.caption || p.title) + '" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
+          ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' + cap + "</figure></li>";
+      }
+      return '<li class="wide"><figure><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : "") + '>' +
         '<source src="' + esc(v.src) + '" type="video/mp4">' +
-        '<a href="' + esc(v.src) + '">Download the video</a></video>' +
-        (v.caption ? "<figcaption>" + esc(v.caption) + "</figcaption>" : "") + "</figure></li>";
+        '<a href="' + esc(v.src) + '">Download the video</a></video>' + cap + "</figure></li>";
     }).join("") + "</ul></div>";
   }
   function card(p, compact) {
