@@ -189,9 +189,13 @@ body::before {
 /* Videos under a project (above the screenshots) */
 .videos { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: clamp(18px, 3vw, 28px); display: grid; gap: 12px; }
 .videos h4 { margin: 0; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dim); font-weight: 500; }
-.videos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.videos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.videos li { flex: 1 1 100%; min-width: 0; }
+.videos li.portrait { flex: 0 1 340px; }
 .videos figure { margin: 0; display: grid; gap: 8px; }
 .videos video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+.videos iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 8px; background: #000; }
+.videos li.portrait iframe { aspect-ratio: 9 / 16; }
 .videos figcaption { color: var(--fg-dim); font-size: .9rem; }
 
 /* Screenshot gallery under a project (Projects page) */
