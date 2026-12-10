@@ -11,6 +11,7 @@
    - covers: (books) several covers shown side by side, newest last
    - videos: gameplay videos shown above the screenshots
        { src: an .mp4 under 50 MB in assets/, poster: a still image, caption: short text }
+       or a YouTube video: { youtube: "the video id", portrait: true for Shorts / vertical videos, caption: short text }
    - gallery: screenshots shown under the project on the Projects page
        { src: full-size image, thumb: small version, caption: short text }
    - page: the project's own page (e.g. "pinball-parallax.html"); the Projects
@@ -57,6 +58,8 @@ window.PROJECTS = [
       // { label: "Wishlist on Steam", url: "https://store.steampowered.com/app/XXXX" }
     ],
     videos: [
+      { youtube: "53m2PeRJ43g", portrait: true, caption: "Trailer: the Arcade Lounge, every table's film on the kiosk, the coin pusher and the collectable figurines (4:15)" },
+      { youtube: "X0CFQA0eehI", portrait: true, caption: "Teaser: the opening film, Every Machine Sings (1:51)" },
       { src: "assets/pinball/video/promo-oct-2026.mp4?v=2", poster: "assets/pinball/video/promo-oct-2026.jpg", caption: "Gameplay: Sunset Circuit and Mirrorball Fever, with the facecam on to show the head tracking (2:52)" }
     ],
     gallery: [
